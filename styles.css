@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+    background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.terminal {
+    background: #1a1a2e;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    border: 1px solid #333;
+    margin-top: 30px;
+}
+
+.terminal-header {
+    background: #2d2d44;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.terminal-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.btn-red {
+    background: #ff5f56;
+}
+
+.btn-yellow {
+    background: #ffbd2e;
+}
+
+.btn-green {
+    background: #27c93f;
+}
+
+.terminal-title {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.terminal-body {
+    padding: 30px;
+    max-height: 600px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.terminal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.prompt-section, .response-section {
+    margin-bottom: 25px;
+}
+
+.status-indicator {
+    color: #00ff88;
+    font-size: 0.9rem;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    background: #0f0f1e;
+    border-left: 3px solid #00ff88;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator.sending {
+    color: #88ccff;
+    border-left-color: #88ccff;
+}
+
+.status-indicator.thinking {
+    color: #ffbd2e;
+    border-left-color: #ffbd2e;
+}
+
+.status-indicator.enter-ready {
+    color: #ffbd2e;
+    border-left-color: #ffbd2e;
+}
+
+.label {
+    color: #00ff88;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.prompt-display, .response-display {
+    background: #0f0f1e;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 15px;
+    min-height: 100px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e0e0e0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    position: relative;
+}
+
+.response-display {
+    color: #88ccff;
+    border-color: #444;
+}
+
+.cursor {
+    animation: blink 1s infinite;
+    color: #00ff88;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.enter-indicator {
+    color: #ffbd2e;
+    font-size: 0.9rem;
+    margin-left: 10px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.enter-ready {
+    color: #ffbd2e !important;
+}
+
+.status-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    padding: 15px;
+    background: #1a1a2e;
+    border-radius: 4px;
+    border: 1px solid #333;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.status-label {
+    color: #888;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.status-text, .status-value {
+    color: #00ff88;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.status-text {
+    text-transform: uppercase;
+}
+
+
+.spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #333;
+    border-top-color: #00ff88;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.thinking {
+    color: #ffbd2e;
+}
+
+.sending {
+    color: #88ccff;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+    font-size: 0.9rem;
+    font-style: italic;
+}

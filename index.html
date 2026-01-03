@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptTyper - Look Cool While You Prompt</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PromptTyper</h1>
+            <p class="subtitle">Look cool while you prompt</p>
+        </header>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="btn btn-red"></span>
+                    <span class="btn btn-yellow"></span>
+                    <span class="btn btn-green"></span>
+                </div>
+                <span class="terminal-title">Prompt Engineer Terminal</span>
+            </div>
+            
+            <div class="terminal-body" id="terminal-body">
+            </div>
+        </div>
+
+        <div class="status-section" id="status-section">
+            <div class="status-item">
+                <span class="status-label">Tokens:</span>
+                <span id="token-count" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Cost:</span>
+                <span id="cost-estimate" class="status-value">$0.00</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Confidence:</span>
+                <span id="confidence-score" class="status-value">--</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">kWh:</span>
+                <span id="kwh-used" class="status-value">0.000</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Made with AI <3</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
