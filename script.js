@@ -173,6 +173,18 @@ function createPromptSection() {
     
     currentPromptSection = promptSection;
     currentPromptDisplay = promptDisplay;
+
+    // Make prompt display focusable on mobile: tapping it will open the soft keyboard.
+    // We create/focus a hidden input in the same user gesture to satisfy mobile browser requirements.
+    promptDisplay.addEventListener('touchend', (e) => {
+        ensureHiddenInput();
+        hiddenImeInput.focus();
+    }, { passive: true });
+
+    promptDisplay.addEventListener('click', () => {
+        ensureHiddenInput();
+        hiddenImeInput.focus();
+    });
     
     // Don't show confidence while typing prompts
     confidenceScore.textContent = '--';
@@ -529,3 +541,41 @@ costEstimate.textContent = '$0.00';
 confidenceScore.textContent = '--';
 kwhUsed.textContent = '0.000';
 totalCharacters = 0;
+ 
+// Hidden IME input: will be created on first tap and focused inside the tap handler
+let hiddenImeInput = null;
+function ensureHiddenInput() {
+    if (hiddenImeInput) return;
+    hiddenImeInput = document.createElement('input');
+    hiddenImeInput.type = 'text';
+    hiddenImeInput.id = 'hidden-ime-input';
+    hiddenImeInput.autocomplete = 'off';
+    hiddenImeInput.autocorrect = 'off';
+    hiddenImeInput.autocapitalize = 'off';
+    hiddenImeInput.inputMode = 'text';
+    // Minimal visual footprint but keep focusable — placed offscreen by transform
+    hiddenImeInput.style.position = 'fixed';
+    hiddenImeInput.style.left = '50%';
+    hiddenImeInput.style.top = '100%';
+    hiddenImeInput.style.width = '1px';
+    hiddenImeInput.style.height = '1px';
+    hiddenImeInput.style.opacity = '0';
+    hiddenImeInput.style.zIndex = '99999';
+    document.body.appendChild(hiddenImeInput);
+
+    hiddenImeInput.addEventListener('input', (e) => {
+        if (isTyping || isWaiting) return;
+        if (!promptComplete) typePromptChunk();
+        // keep input empty to accept more key presses
+        hiddenImeInput.value = '';
+    });
+
+    hiddenImeInput.addEventListener('keydown', (e) => {
+        if (isTyping || isWaiting) return;
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (promptComplete) sendPrompt();
+        }
+    });
+}
+ 
